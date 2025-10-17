@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card</title>
+    <style>
+        /* Basic Styling for the Profile Card */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .profile-card-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 600px; /* Max width for desktop */
+            width: 100%;
+            display: flex; /* Using flexbox for layout */
+            flex-direction: column; /* Default stack vertically for small screens */
+            gap: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column; /* Stack avatar and text vertically on small screens */
+            align-items: center; /* Center items on small screens */
+            gap: 15px;
+            text-align: center;
+        }
+
+        .profile-avatar figure {
+            margin: 0;
+        }
+
+        .profile-avatar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* Circular avatar */
+            object-fit: cover;
+            border: 3px solid #ddd;
+        }
+
+        .profile-info {
+            flex-grow: 1; /* Allows text to take available space */
+        }
+
+        .profile-info h1 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .profile-info .current-time {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            margin: 0;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .social-links nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap; /* Allow links to wrap */
+            justify-content: center; /* Center social links on small screens */
+            gap: 10px;
+        }
+
+        .social-links nav ul li a {
+            text-decoration: none;
+            color: #007bff;
+            padding: 5px 10px;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: block; /* Ensure padding applies well */
+        }
+
+        .social-links nav ul li a:hover,
+        .social-links nav ul li a:focus {
+            background-color: #007bff;
+            color: #fff;
+            outline: none; /* Remove default focus outline */
+        }
+
+        .hobbies-dislikes {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hobbies-dislikes section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hobbies-dislikes section ul li {
+            background-color: #e9e9e9;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        /* Responsiveness for wider screens (tablet and desktop) */
+        @media (min-width: 768px) {
+            .profile-card-container {
+                flex-direction: row; /* Arrange avatar to left, text to right */
+                align-items: flex-start; /* Align items to the top */
+                max-width: 900px;
+            }
+
+            .profile-header {
+                flex-direction: row; /* Avatar and info side-by-side */
+                text-align: left;
+                align-items: flex-start;
+                flex-basis: 35%; /* Adjust as needed */
+                flex-shrink: 0; /* Prevent shrinking */
+            }
+
+            .profile-info h1 {
+                font-size: 2em;
+            }
+
+            .social-links nav ul {
+                justify-content: flex-start; /* Align social links to the left */
+            }
+
+            .hobbies-dislikes {
+                flex-direction: row; /* Arrange hobbies and dislikes side-by-side */
+                justify-content: space-between;
+                flex-grow: 1; /* Allow to take available space */
+            }
+
+            .hobbies-dislikes section {
+                flex-basis: 48%; /* Each takes roughly half width */
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="profile-card-container" data-testid="test-profile-card">
+        <header class="profile-header">
+            <div class="profile-avatar">
+                <figure>
+                    <img src="/20200113_082917.jpg" alt="User Profile Photo" data-testid="test-user-avatar">
+                    </figure>
+            </div>
+            <div class="profile-info">
+                <h1 data-testid="test-user-name">Felix Tetteh</h1>
+                <div class="current-time" data-testid="test-user-time">
+                    Current Time: <span id="display-time">Loading...</span>
+                </div>
+                <p data-testid="test-user-bio">
+                    Passionate front-end developer with a love for creating intuitive and beautiful user experiences.
+                </p>
+            </div>
+        </header>
+
+        <nav class="social-links" aria-label="User Social Links" data-testid="test-user-social-links">
+            <ul>
+                <li><a href="https://x.com/ArtworFelix" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-twitter" aria-label="Felix">Twitter</a></li>
+                <li><a href="https://www.linkedin.com/in/felix-tetteh-15578b240/" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-linkedin" aria-label="Felix">LinkedIn</a></li>
+                <li><a href="https://github.com/Felix-Tetteh-16" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-github" aria-label="Felix">GitHub</a></li>
+                </ul>
+        </nav>
+
+        <div class="hobbies-dislikes">
+            <section aria-labelledby="hobbies-heading">
+                <h2 id="hobbies-heading">Hobbies</h2>
+                <ul data-testid="test-user-hobbies">
+                    <li>Coding</li>
+                  
+                    <li>Reading</li>
+                    
+                    
+                </ul>
+            </section>
+
+            <section aria-labelledby="dislikes-heading">
+                <h2 id="dislikes-heading">Dislikes</h2>
+                <ul data-testid="test-user-dislikes">
+                    <li>Unclean Code</li>
+                    <li>Waking up Early</li>
+                </ul>
+            </section>
+        </div>
+    </article>
+
+        <script>
+        // Update the current time every second and show a readable time string.
+        // Uses Africa/Accra timezone explicitly (change or remove the timeZone option if you prefer the browser local time).
+
+        function updateCurrentTime() {
+            const timeElement = document.getElementById('display-time');
+            if (!timeElement) return;
+
+            const now = new Date();
+            // Use toLocaleTimeString for a readable hh:mm:ss format.
+            // Specify timeZone: 'Africa/Accra' if you want that specific timezone.
+            const timeString = now.toLocaleTimeString(undefined, {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,             // set true if you prefer 12-hour with AM/PM
+                timeZone: 'Africa/Accra'   // optional: ensures consistent timezone display
+            });
+
+            timeElement.textContent = timeString;
+        }
+
+        // Run after DOM is ready and start interval
+        window.addEventListener('DOMContentLoaded', function () {
+            updateCurrentTime();               // initial render
+            setInterval(updateCurrentTime, 1000); // update every second
+        });
+    </script>
+
+</html>
